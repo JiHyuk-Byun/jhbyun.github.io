@@ -1,0 +1,220 @@
+%!TEX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[left=1in, right=1in, top=0.8in, bottom=0.8in]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+
+% ===== Fonts =====
+\setmainfont{Latin Modern Roman}
+\newfontfamily\cjkfont{Noto Sans CJK KR}[Scale=0.88]
+\newcommand{\ko}[1]{{\cjkfont #1}}
+
+% ===== Hyperlinks =====
+\hypersetup{
+  colorlinks=true,
+  urlcolor=cyan,
+  linkcolor=black,
+}
+
+% ===== FontAwesome Icons =====
+\newfontfamily\fafont{FontAwesome}
+\newcommand{\faicon}[1]{{\fafont #1}}
+\newcommand{\faEnvelope}{\faicon{^^^^f0e0}}
+\newcommand{\faPhone}{\faicon{^^^^f095}}
+\newcommand{\faGithub}{\faicon{^^^^f09b}}
+\newcommand{\faLinkedin}{\faicon{^^^^f0e1}}
+\newcommand{\faGlobe}{\faicon{^^^^f0ac}}
+
+% ===== Accent for highlights =====
+\newcommand{\hl}[1]{#1}
+
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=1.5em, itemsep=1pt, parsep=1pt, topsep=3pt, label=\textbullet}
+
+% ===== CV Section =====
+\newcommand{\cvsection}[2]{%
+  \vspace{1.4em}
+  \noindent
+  \begin{minipage}[t]{3.2cm}
+    \raggedright\textbf{#1}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{12.8cm}
+    #2
+  \end{minipage}
+  \par
+}
+
+% ===== Title + Date entry (fixed date width) =====
+\newcommand{\cventry}[2]{%
+  \parbox[t]{\dimexpr\linewidth-4.7cm\relax}{#1}%
+  \hfill
+  \parbox[t]{4.5cm}{\raggedleft #2}%
+}
+
+\begin{document}
+
+% ===== Name =====
+\begin{center}
+  {\LARGE\bfseries JiHyuk Byun}
+\end{center}
+
+\vspace{-0.3em}
+\noindent\rule{\textwidth}{0.4pt}
+
+% ===== Contact =====
+\cvsection{Contact\\Information}{%
+\parbox[t]{0.52\linewidth}{\faEnvelope~\textbf{Email:} \href{mailto:quswlgur123@yonsei.ac.kr}{quswlgur123@yonsei.ac.kr}}%
+\parbox[t]{0.48\linewidth}{\faPhone~\textbf{Phone:} 010-5091-0199}\\[0.3em]
+\parbox[t]{0.52\linewidth}{\faGithub~\textbf{Github:} \href{https://github.com/JiHyuk-Byun}{github.com/JiHyuk-Byun}}%
+\parbox[t]{0.48\linewidth}{\faLinkedin~\textbf{LinkedIn:} \href{https://www.linkedin.com/in/jihyuk-byun-b29545260/}{linkedin.com/in/jihyuk-byun}}\\[0.3em]
+\faGlobe~\textbf{Homepage:} \href{https://jihyuk-byun.github.io/}{jihyuk-byun.github.io}
+}
+
+% ===== Research Interests =====
+\cvsection{Research\\Interests}{%
+\textbf{Computer Vision / Deep Learning}\\
+Agentic AI, 3D Vision, Vision Language Model (VLM), Multimodal Learning
+}
+
+% ===== Education =====
+\cvsection{Education}{%
+\textbf{Yonsei University, Seoul, Korea}\\[0.3em]
+\cventry{\textbf{M.S. in Artificial Intelligence}}{Mar.\ 2024 -- Aug.\ 2026 (exp.)}\\
+\cventry{Advisor: \href{https://www.ciplab.kr/}{Prof.\ Seon Joo Kim}}{GPA: \hl{4.12}/4.3}\\[0.6em]
+\cventry{\textbf{B.S. in Electrical and Electronic Engineering}}{Mar.\ 2018 -- Aug.\ 2024}\\
+\hfill GPA: 3.92/4.3 (Major: 4.03/4.3)\\
+Republic of Korean Air Force, Honorable Discharge \hfill (2019.10 -- 2021.08)
+}
+
+% ===== Research Experience =====
+\cvsection{Research\\Experience}{%
+\cventry{\textbf{Graduate Researcher}}{Sep.\ 2024 -- Present}\\
+Advisor: Prof.\ Seon Joo Kim (CIPLAB, Yonsei University)
+\begin{itemize}
+  \item Web Agent Evaluation \& Benchmark (\hl{COLM'26}, with \hl{Microsoft Research})
+  \item 3D Preference-Aligned Quality Assessment (\hl{IPIU'26})
+\end{itemize}
+\vspace{0.6em}
+\cventry{\textbf{Undergraduate Researcher}}{Jul.\ 2023 -- Aug.\ 2024}\\
+Advisor: Prof.\ Seon Joo Kim (CIPLAB, Yonsei University)
+\begin{itemize}
+  \item Continual Learning for Video Action Recognition (\hl{CVPR'24} submitted)
+  \item Object Centric Learning
+\end{itemize}
+}
+
+% ===== Publications =====
+\cvsection{Publications}{%
+\textbf{Where Did It Go Wrong? Process-Level Evaluation of Web Agents with Semantic State Tracking}\\
+\textit{Conference on Language Modeling (COLM)}, 2026 (Accept)\\
+Jiwan Chung, \textbf{JiHyuk Byun}, Vibhav Vineet, Seon Joo Kim\\[0.7em]
+%
+\textbf{Towards Preference-Aligned 3D Quality Assessment}\\
+\textit{Workshops on Image Processing and Image Understanding (IPIU)}, 2026 (Accept)\\
+\textbf{JiHyuk Byun}, Seon Joo Kim\\[0.7em]
+%
+\textbf{Continual Learning for Video Action Recognition}\\
+\textit{IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2024 (Submitted)\\
+MinJu Ki, \textbf{JiHyuk Byun}, Seon Joo Kim\\[0.7em]
+%
+\textbf{A Comprehensive Study Integrating Instrument Separation and Transformer}\\
+\textit{Workshops on Image Processing and Image Understanding (IPIU)}, 2024\\
+\textbf{JiHyuk Byun}*, Yunsu Park*, Seon Joo Kim \quad (* indicates equal contribution)
+}
+
+% ===== Projects =====
+\cvsection{Projects}{%
+\textbf{Enhancing Text-to-3D Generation with PBR Materials} \hfill Jul.\ -- Dec.\ 2024\\
+\textit{Funded by Korea Deep Learning}
+\begin{itemize}
+  \item Reproduced baseline 3D generative models (DreamFusion, NeRF, 3DGS)
+  \item Preprocessed 11TB-scale Objaverse 3D dataset (mesh, multi-view rendering, PBR maps)
+\end{itemize}
+\vspace{0.6em}
+\cventry{\textbf{Developing a Sustainable Collaborative}}{Jul.\ -- Dec.\ 2023}\\
+\textbf{Multi-modal Continual Learning Framework}\\
+\textit{Funded by IITP (Institute for Information \& Communication Technology Planning \& Evaluation)}
+\begin{itemize}
+  \item Built video data pipeline (UCF101, HMDB51) and reproduced baseline continual learning models
+  \item Conducted Online Continual Learning survey with key algorithm reimplementation
+\end{itemize}
+\vspace{0.6em}
+\textbf{Synthetic Voice Detection} \hfill May 2023\\
+\textit{Yonsei Artificial Intelligence (YAI)}
+\begin{itemize}
+  \item Proposed strategies to detect AI-generated voice; \hl{3rd place} at 2nd YAI-Con
+\end{itemize}
+}
+
+% ===== Awards =====
+\cvsection{Awards and\\Honors}{%
+\textbf{Gwanjeong Academic Encouragement Scholarship} \hfill May 2025 -- Present
+\begin{itemize}
+  \item Total \hl{KRW 22M}, top graduate students nationwide
+\end{itemize}
+\vspace{0.4em}
+\textbf{Sunhyun Scholarship} \hfill Mar.\ 2025
+\begin{itemize}
+  \item Sunhyun Scholarship Foundation
+\end{itemize}
+\vspace{0.4em}
+\cventry{\textbf{Highest Honors -- Academic Excellence Award} (\hl{Top 1\%})}{Feb.\ 2022}\\
+{\color{gray}Recognized for outstanding academic performance (highest GPA)}\\[0.2em]
+\cventry{\textbf{High Honors -- Academic Excellence Award} (Top 3\%) $\times$ 2}{Sep.\ 2022, Feb.\ 2024}
+\begin{itemize}
+  \item Yonsei University
+\end{itemize}
+\vspace{0.4em}
+\cventry{\textbf{Jinri (Academic Excellence) Scholarship}}{Sep.\ 2022}
+\begin{itemize}
+  \item Yonsei University
+\end{itemize}
+\vspace{0.4em}
+\cventry{\textbf{Sundeuk Scholarship}}{Jan.\ 2023}
+\begin{itemize}
+  \item Sundeuk Scholarship Foundation
+\end{itemize}
+}
+
+% ===== Teaching Experience =====
+\cvsection{Teaching\\Experience}{%
+\textbf{AIC2120: Introduction to AI and Its Application} \hfill Fall 2024, Fall 2025\\
+Teaching Assistant, Yonsei University
+}
+
+% ===== Skills =====
+\cvsection{Skills}{%
+\textbf{Programming Languages}
+\begin{itemize}
+  \item Python, C/C++, Java, Verilog
+\end{itemize}
+\vspace{0.4em}
+\textbf{Tools}
+\begin{itemize}
+  \item Deep Learning Frameworks, Python Scientific Computing Libraries
+  \item LLM Libraries (vLLM, Hugging Face Transformers, Accelerate, OpenAI/Anthropic API)
+  \item Browser Automation (Playwright, Selenium)
+  \item 3D Vision Scientific Tools (Open3D, Trimesh, PyTorch3D, Blender)
+  \item Docker, Linux, Shell Scripts, SLURM, WandB, \LaTeX
+  \item Hardware Designing Tools (Pspice, Hspice, Design Vision)
+\end{itemize}
+\vspace{0.4em}
+\textbf{Languages}
+\begin{itemize}
+  \item Korean (native), English (fluent)
+\end{itemize}
+}
+
+% ===== References =====
+\cvsection{References}{%
+\textbf{Yonsei University}
+\begin{itemize}
+  \item \href{https://www.ciplab.kr/}{Prof.\ Seon Joo Kim}, Professor, Yonsei University
+\end{itemize}
+}
+
+\end{document}
